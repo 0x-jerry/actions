@@ -19,6 +19,10 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+    concurrency:
+      # Only one deploy per branch; a newer run cancels the older one.
+      group: gh-pages-${{ github.workflow }}-${{ github.ref }}
+      cancel-in-progress: true
     steps:
       - name: Setup bun
         uses: 0x-jerry/workflows/actions/setup-js@main
